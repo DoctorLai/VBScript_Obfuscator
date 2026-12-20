@@ -22,7 +22,7 @@ npm run check
 pwsh -File tests/smoke.ps1
 ```
 
-The smoke test uses a fixed ASCII fixture. It checks a classic encode/decode round-trip and the payloads emitted by the ROT47 and Base64 encoders. For changes that affect generated scripts, also verify the generated output on Windows and note what you tested in the pull request.
+The smoke test checks a classic ASCII round-trip, rejection of malformed wrappers without partial output, and the payloads emitted by the ROT47 and Base64 encoders. For changes that affect generated scripts, also verify the generated output on Windows and note what you tested in the pull request.
 
 CI posts coverage comments on same-repository pull requests when it has write access. Fork and Dependabot PRs can read the report in the run summary. The workflow does not upload coverage artifacts.
 

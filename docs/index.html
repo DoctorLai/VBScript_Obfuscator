@@ -96,8 +96,10 @@ cscript.exe //nologo vbs_defuscator.vbs sample.wrapped.vbs</code></pre>
       <h2>Know the limits</h2>
       <ul>
         <li>
-          Use the decoder only on classic wrappers you generated. It evaluates a
-          VBScript expression from the input.
+          The decoder reads one line of classic wrapper text per file, with or
+          without the standard English CScript banner. It accepts character
+          values from 0 to 255 and does not run the input. Never run recovered
+          scripts you do not trust.
         </li>
         <li>
           The ROT47 and Base64 encoders use different formats; the classic

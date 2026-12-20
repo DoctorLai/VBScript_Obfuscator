@@ -1,6 +1,6 @@
 # Security
 
-The wrappers are reversible and should not be used to protect secrets. Run only scripts you trust. Use the classic decoder only on your own generated wrappers: it evaluates an expression from its input.
+The wrappers are reversible and should not be used to protect secrets. The classic decoder parses the wrapper as data without executing it. Inspect recovered text in an editor and run only scripts you trust. Older versions of the decoder used `Eval` and should not be used with untrusted input.
 
 Report suspected vulnerabilities through [private vulnerability reporting](https://github.com/DoctorLai/VBScript_Obfuscator/security/advisories/new) if available. If it is disabled, contact the maintainer privately before sharing details. Do not post exploit details, credentials, or private scripts in a public issue.
 

@@ -30,19 +30,21 @@ Extract the source ZIP and open Windows Command Prompt (`cmd.exe`) in that folde
 
 ```bat
 cscript.exe //nologo vbs_obfuscator.vbs sample.vbs > sample.wrapped.vbs
-cscript.exe //nologo vbs_defuscator.vbs sample.wrapped.vbs > sample.recovered.vbs
+cscript.exe //nologo vbs_defuscator.vbs sample.wrapped.vbs > sample.recovered.txt
 ```
 
-Open `sample.recovered.vbs` to inspect the recovered source. The classic wrapper and decoder may add trailing line breaks. Always redirect to a different file from the input; Command Prompt truncates the output file before the command reads the input.
+Open `sample.recovered.txt` in a text editor to inspect the recovered source. The classic wrapper and decoder may add trailing line breaks. Always redirect to a different file from the input; Command Prompt truncates the output file before the command reads the input.
 
-**Only decode classic wrappers you generated.** The decoder evaluates a VBScript expression from its input. Do not point it at an untrusted file.
+The decoder accepts one line of classic wrapper text per file, optionally preceded by the standard English CScript banner. Character values must be integers from 0 to 255. Invalid or unsupported input produces a diagnostic on standard error and a nonzero exit code.
+
+The decoder restores `Eval` calls in the original source as text. It no longer evaluates arbitrary expressions in the wrapper itself. **Decoding does not make the recovered script safe to run.**
 
 ## Available formats and limitations
 
 | Script                                                   | Behavior                                                                                                                     |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | [`vbs_obfuscator.vbs`](vbs_obfuscator.vbs)               | Classic wrapper. Use this format with the companion decoder.                                                                 |
-| [`vbs_defuscator.vbs`](vbs_defuscator.vbs)               | Recovers source from a trusted classic wrapper. It does not decode ROT47 or Base64 wrappers.                                 |
+| [`vbs_defuscator.vbs`](vbs_defuscator.vbs)               | Recovers source from a classic wrapper. It does not decode ROT47 or Base64 wrappers.                                         |
 | [`vbs_rot47_obfuscator.vbs`](vbs_rot47_obfuscator.vbs)   | ROT47 wrapper. Some inputs can produce quote characters or line breaks that are not escaped in the generated string literal. |
 | [`vbs_obfuscator_base64.vbs`](vbs_obfuscator_base64.vbs) | Base64 wrapper. Running generated output requires the `Msxml2.DOMDocument` and `ADODB.Stream` COM components.                |
 

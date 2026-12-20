@@ -5,11 +5,16 @@ $directory = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 $source = 'WScript.Echo "hello"'
 
 function Invoke-Script($scriptName, $inputPath) {
-    $result = & $cscript //nologo //B //T:10 (Join-Path $root $scriptName) $inputPath
+    # Batch mode (//B) suppresses WScript.Echo even on success.
+    $result = & $cscript //nologo //I //T:10 (Join-Path $root $scriptName) $inputPath
     if ($LASTEXITCODE -ne 0) {
         throw "$scriptName exited with code $LASTEXITCODE"
     }
-    return ($result -join "`r`n")
+    $output = ($result -join "`r`n").TrimEnd("`r", "`n")
+    if (-not $output) {
+        throw "$scriptName produced no output."
+    }
+    return $output
 }
 
 New-Item -ItemType Directory -Path $directory | Out-Null
@@ -21,12 +26,12 @@ try {
     $classic = Invoke-Script 'vbs_obfuscator.vbs' $inputPath
     [IO.File]::WriteAllText($outputPath, $classic, [Text.Encoding]::ASCII)
     $decoded = Invoke-Script 'vbs_defuscator.vbs' $outputPath
-    if ($decoded.TrimEnd("`r", "`n") -cne $source) {
+    if ($decoded -cne $source) {
         throw 'The classic wrapper did not round-trip the source.'
     }
 
     $rot47 = Invoke-Script 'vbs_rot47_obfuscator.vbs' $inputPath
-    if (($rot47.TrimEnd("`r", "`n") -split '\r?\n')[-1] -cne 'Execute l("($4C:AE]t49@ Q96==@Q")') {
+    if (($rot47 -split '\r?\n')[-1] -cne 'Execute l("($4C:AE]t49@ Q96==@Q")') {
         throw 'The ROT47 wrapper did not contain the expected payload.'
     }
 

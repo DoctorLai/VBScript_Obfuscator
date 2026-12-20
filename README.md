@@ -52,6 +52,6 @@ Start with short ASCII files. Keep the original source and verify any generated 
 
 - [Contributing](CONTRIBUTING.md) and [changelog](CHANGELOG.md)
 - [Support](SUPPORT.md), [security reporting](SECURITY.md), and [privacy](PRIVACY.md)
-- [GPL v3 license](LICENSE)
+- [MIT license](LICENSE)
 
 Original author: [@justyy](https://steemit.com/@justyy).

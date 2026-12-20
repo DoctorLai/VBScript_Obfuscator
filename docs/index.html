@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A Windows command-line tutorial for the VBScript Obfuscator and its companion decoder."
+    />
+    <title>VBScript Obfuscator — Windows CLI guide</title>
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --link: #ffde59;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      footer {
+        border-top: 1px solid;
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>VBScript Obfuscator</h1>
+      <p>
+        A Windows command-line tool that wraps VBScript in a reversible format.
+        The wrapper does not encrypt or protect the source.
+      </p>
+      <p>
+        <a href="https://github.com/DoctorLai/VBScript_Obfuscator"
+          >Source code</a
+        >
+        ·
+        <a
+          href="https://github.com/DoctorLai/VBScript_Obfuscator/archive/refs/heads/main.zip"
+          >Download source ZIP</a
+        >
+      </p>
+    </header>
+    <main>
+      <h2>Try the classic wrapper</h2>
+      <ol>
+        <li>
+          Extract the ZIP. In the extracted folder, save a file named
+          <code>sample.vbs</code> with this single line:
+          <pre><code>WScript.Echo "Hello from VBScript"</code></pre>
+        </li>
+        <li>
+          Open Windows Command Prompt (<code>cmd.exe</code>) in that folder.
+          Generate the wrapper, then print the recovered source:
+          <pre><code>cscript.exe //nologo vbs_obfuscator.vbs sample.vbs &gt; sample.wrapped.vbs
+cscript.exe //nologo vbs_defuscator.vbs sample.wrapped.vbs</code></pre>
+          The last command prints the original <code>WScript.Echo</code> line.
+          Windows Script Host and the VBScript component must be available. Use
+          a different output file so redirection does not truncate the input.
+        </li>
+      </ol>
+      <h2>Know the limits</h2>
+      <ul>
+        <li>
+          Use the decoder only on classic wrappers you generated. It evaluates a
+          VBScript expression from the input.
+        </li>
+        <li>
+          The ROT47 and Base64 encoders use different formats; the classic
+          decoder does not support them.
+        </li>
+        <li>
+          The examples use short ASCII files. Keep your original source and
+          verify behavior on the Windows systems where you use it.
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <p>Version: {{VERSION}}</p>
+      <a
+        href="https://github.com/DoctorLai/VBScript_Obfuscator/blob/main/SUPPORT.md"
+        >Get help</a
+      >
+      ·
+      <a
+        href="https://github.com/DoctorLai/VBScript_Obfuscator/blob/main/PRIVACY.md"
+        >Privacy</a
+      >
+    </footer>
+  </body>
+</html>

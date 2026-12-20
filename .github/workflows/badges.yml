@@ -1,0 +1,62 @@
+name: Update language badge
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: language-badge
+  cancel-in-progress: false
+
+jobs:
+  javascript:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const branch = "badges";
+            const path = "javascript.json";
+            const repo = context.repo;
+            const { data: languages } = await github.rest.repos.listLanguages(repo);
+            const total = Object.values(languages).reduce((sum, bytes) => sum + bytes, 0);
+            if (!total) throw new Error("GitHub language breakdown is empty");
+            const percentage = ((languages.JavaScript ?? 0) * 100 / total).toFixed(1);
+            const badge = JSON.stringify({
+              schemaVersion: 1,
+              label: "JavaScript",
+              message: `${percentage}%`,
+              color: "yellow",
+            }) + "\n";
+
+            try {
+              await github.rest.git.getRef({ ...repo, ref: `heads/${branch}` });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.git.createRef({
+                ...repo, ref: `refs/heads/${branch}`, sha: context.sha,
+              });
+            }
+
+            let sha;
+            try {
+              const { data } = await github.rest.repos.getContent({ ...repo, path, ref: branch });
+              if (data.type !== "file") throw new Error(`${path} on ${branch} is not a file`);
+              if (Buffer.from(data.content, "base64").toString("utf8") === badge) return;
+              sha = data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              ...repo, path, branch, sha,
+              message: "Update JavaScript language badge",
+              content: Buffer.from(badge).toString("base64"),
+            });

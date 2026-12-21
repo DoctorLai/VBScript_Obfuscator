@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added keywords, a longer description, a canonical URL, and Open Graph tags to the documentation page.
+- Replaced the DeepWiki badge, which no longer loads, with a text link.
 - Linked the online obfuscator from the README and documentation site, with notes that it sends source to a web API and that the classic decoder rejects its output.
 - Replaced `Eval` in the classic decoder with a text parser. It accepts the optional English CScript banner but rejects arbitrary expressions and extra content. Unreadable or invalid files now produce a nonzero exit code.
 - Changed the project license to MIT.

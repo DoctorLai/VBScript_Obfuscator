@@ -7,7 +7,6 @@
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-F7B93E)](CONTRIBUTING.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![Privacy](https://img.shields.io/badge/privacy-policy-blue)](PRIVACY.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/VBScript_Obfuscator)
 
 [![Stars](https://img.shields.io/github/stars/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator/watchers)
@@ -22,7 +21,7 @@
 
 Windows command-line scripts that wrap VBScript in a reversible format. Obfuscation does not encrypt the source. Node.js is only needed for development and the documentation build.
 
-[Documentation site](https://doctorlai.github.io/VBScript_Obfuscator/) · [Download source ZIP](https://github.com/DoctorLai/VBScript_Obfuscator/archive/refs/heads/main.zip) · [Online obfuscator](https://isvbscriptdead.com/vbs-obfuscator/)
+[Documentation site](https://doctorlai.github.io/VBScript_Obfuscator/) · [Download source ZIP](https://github.com/DoctorLai/VBScript_Obfuscator/archive/refs/heads/main.zip) · [Online obfuscator](https://isvbscriptdead.com/vbs-obfuscator/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/VBScript_Obfuscator)
 
 ## Quick start
 

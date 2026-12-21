@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Linked the online obfuscator from the README and documentation site, with notes that it sends source to a web API and that the classic decoder rejects its output.
 - Replaced `Eval` in the classic decoder with a text parser. It accepts the optional English CScript banner but rejects arbitrary expressions and extra content. Unreadable or invalid files now produce a nonzero exit code.
 - Changed the project license to MIT.
 - Fixed the Windows smoke test so it captures the CLI's console output.

@@ -22,7 +22,7 @@
 
 Windows command-line scripts that wrap VBScript in a reversible format. Obfuscation does not encrypt the source. Node.js is only needed for development and the documentation build.
 
-[Documentation site](https://doctorlai.github.io/VBScript_Obfuscator/) · [Download source ZIP](https://github.com/DoctorLai/VBScript_Obfuscator/archive/refs/heads/main.zip)
+[Documentation site](https://doctorlai.github.io/VBScript_Obfuscator/) · [Download source ZIP](https://github.com/DoctorLai/VBScript_Obfuscator/archive/refs/heads/main.zip) · [Online obfuscator](https://isvbscriptdead.com/vbs-obfuscator/)
 
 ## Quick start
 
@@ -47,6 +47,8 @@ The decoder restores `Eval` calls in the original source as text. It no longer e
 | [`vbs_defuscator.vbs`](vbs_defuscator.vbs)               | Recovers source from a classic wrapper. It does not decode ROT47 or Base64 wrappers.                                         |
 | [`vbs_rot47_obfuscator.vbs`](vbs_rot47_obfuscator.vbs)   | ROT47 wrapper. Some inputs can produce quote characters or line breaks that are not escaped in the generated string literal. |
 | [`vbs_obfuscator_base64.vbs`](vbs_obfuscator_base64.vbs) | Base64 wrapper. Running generated output requires the `Msxml2.DOMDocument` and `ADODB.Stream` COM components.                |
+
+The [online obfuscator](https://isvbscriptdead.com/vbs-obfuscator/) sends your source to a web API as you type. Its output is a variant of the classic wrapper that `vbs_defuscator.vbs` rejects.
 
 Start with short ASCII files. Keep the original source and verify any generated script on the Windows systems where you intend to run it.
 

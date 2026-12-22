@@ -8,6 +8,9 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![Privacy](https://img.shields.io/badge/privacy-policy-blue)](PRIVACY.md)
 
+<details>
+<summary>Repository activity and languages</summary>
+
 [![Stars](https://img.shields.io/github/stars/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator/stargazers)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator/watchers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator/forks)
@@ -18,6 +21,8 @@
 [![Repository size](https://img.shields.io/github/repo-size/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator)
 [![Top language](https://img.shields.io/github/languages/top/DoctorLai/VBScript_Obfuscator)](https://github.com/DoctorLai/VBScript_Obfuscator)
 [![JavaScript percentage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2FVBScript_Obfuscator%2Fbadges%2Fjavascript.json)](https://github.com/DoctorLai/VBScript_Obfuscator/actions/workflows/badges.yml)
+
+</details>
 
 Windows command-line scripts that wrap VBScript in a reversible format. Obfuscation does not encrypt the source. Node.js is only needed for development and the documentation build.
 

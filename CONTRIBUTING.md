@@ -13,7 +13,7 @@ npm run check
 | `npm run lint`     | Checks JavaScript with ESLint.                                                                                |
 | `npm run test`     | Runs the documentation build tests.                                                                           |
 | `npm run coverage` | Runs the tests and requires at least 80% line, statement, function, and branch coverage for the site builder. |
-| `npm run build`    | Writes `dist/index.html` with the checked-out commit date and hash. Open that file to preview the site.       |
+| `npm run build`    | Writes the site to `dist/` with the commit date and hash. Open `dist/index.html` to preview it.               |
 | `npm run check`    | Checks formatting, runs ESLint and the coverage-gated tests, and builds the site.                             |
 
 `npm run ci` is an alias for `npm run check`. The coverage report measures the JavaScript site builder, not VBScript. To check the VBScript programs, run the Windows smoke tests with PowerShell 7 and Windows Script Host:

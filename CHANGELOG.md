@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a sitemap to the documentation site.
+- Explained advertising cookies and how to opt out in the privacy notice.
+- Folded the activity and language badges in the README.
 - Added keywords, a longer description, a canonical URL, and Open Graph tags to the documentation page.
 - Replaced the DeepWiki badge, which no longer loads, with a text link.
 - Linked the online obfuscator from the README and documentation site, with notes that it sends source to a web API and that the classic decoder rejects its output.
